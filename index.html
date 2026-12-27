@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yansooni — playable demo</title>
+<meta name="description" content="Yansooni is a street-cat game set in the real Tabarbour district of Amman, Jordan. Download the Windows x64 playable demo.">
+<meta property="og:title" content="Yansooni — playable demo">
+<meta property="og:description" content="You are a street cat in Tabarbour, Amman. Windows x64 demo, free download.">
+<meta property="og:image" content="hero.jpg">
+<meta property="og:url" content="https://yousofalali.github.io/yansooni-demo/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐈</text></svg>">
+<style>
+  :root{
+    --ink:#1c1917; --ink-soft:#44403c; --paper:#f6f0e6; --card:#fffdf9;
+    --line:#e4d9c8; --amber:#c2660c; --amber-dark:#9a4f05; --night:#171310;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--amber-dark)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:min(88vh,780px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#2a1e12}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,8,.15) 0%,rgba(20,14,8,.05) 30%,rgba(20,14,8,.72) 72%,rgba(20,14,8,.92) 100%)}
+  .hero-inner{position:relative;z-index:1;width:100%;max-width:1040px;margin:0 auto;padding:56px 24px 48px}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#fbd38d;margin:0 0 10px}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(52px,10vw,108px);line-height:.92;letter-spacing:-.02em;margin:0 0 18px;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+  .tag{font-size:clamp(17px,2.2vw,22px);max-width:620px;margin:0 0 26px;color:#f5efe6;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:650;font-size:16px;text-decoration:none;background:#f2a93b;color:#231507;border:1px solid rgba(255,255,255,.15);box-shadow:0 8px 30px rgba(0,0,0,.35);transition:transform .12s ease,background .12s ease}
+  .btn:hover{background:#ffc05a;transform:translateY(-1px)}
+  .btn.ghost{background:rgba(255,255,255,.08);color:#fff;backdrop-filter:blur(6px);box-shadow:none}
+  .btn.ghost:hover{background:rgba(255,255,255,.18)}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .badge{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.28);color:#f3ead9}
+  /* ---------- body ---------- */
+  main{padding:56px 0 24px}
+  h2{font-family:var(--serif);font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
+  h3{font-size:17px;margin:0 0 8px;letter-spacing:.01em}
+  p{margin:0 0 14px}
+  section{margin-bottom:56px}
+  .lead{font-size:18px;max-width:760px;color:var(--ink-soft)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 1px 0 rgba(28,25,23,.03)}
+  .card ul,.card ol{margin:0;padding-left:20px}
+  .card li{margin:5px 0}
+  .card li::marker{color:var(--amber)}
+  .steps{counter-reset:step;list-style:none;padding:0;margin:0}
+  .steps li{position:relative;padding-left:44px;margin:0 0 16px}
+  .steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--mono);font-size:13px;display:flex;align-items:center;justify-content:center}
+  code,kbd{font-family:var(--mono);font-size:.9em}
+  code{background:#f0e7d8;border:1px solid var(--line);border-radius:5px;padding:1px 5px;word-break:break-word}
+  kbd{background:#fff;border:1px solid #cfc3b0;border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:12px;white-space:nowrap}
+  .hash{display:block;font-family:var(--mono);font-size:12px;line-height:1.5;background:#171310;color:#f5d9a8;border-radius:10px;padding:12px 14px;overflow-wrap:anywhere;user-select:all}
+  table{border-collapse:collapse;width:100%;font-size:14.5px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7a6b57;font-weight:600}
+  td:first-child{white-space:nowrap}
+  .note{border-left:3px solid var(--amber);background:#fbf3e4;padding:14px 18px;border-radius:0 10px 10px 0;font-size:15px;color:#4a3a26}
+  .note strong{color:#2c1e0e}
+  .links{display:flex;flex-wrap:wrap;gap:18px;font-size:15px}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:#7a6b57;font-size:13.5px}
+  footer a{color:#7a4a18}
+  .small{font-size:13.5px;color:#7a6b57}
+  @media (max-width:760px){
+    .cols{grid-template-columns:1fr}
+    .hero{min-height:78vh}
+    .hero img{object-position:58% center}
+    section{margin-bottom:44px}
+    main{padding-top:40px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="hero.jpg" width="1600" height="1000" alt="Yansooni the tabby cat walking past a row of yellow taxis in Tabarbour, Amman">
+  <div class="hero-inner">
+    <p class="kicker">Tabarbour · Amman · Jordan</p>
+    <h1>Yansooni</h1>
+    <p class="tag">You are a street cat in Tabarbour. Climb the roofs, cross the streets, and live a neighbourhood rebuilt from the real map of Amman.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/Yousofalali/yansooni-demo/releases/download/v0.1.0-demo/Yansooni-Windows-x64-demo.zip">⬇ Download for Windows · 256.7 MB</a>
+      <a class="btn ghost" href="https://github.com/Yousofalali/yansooni-demo/releases/tag/v0.1.0-demo">Release notes</a>
+    </div>
+    <div class="badges">
+      <span class="badge">v0.1.0-demo</span>
+      <span class="badge">Windows 10/11 · x64</span>
+      <span class="badge">Godot 4.7.2</span>
+      <span class="badge">free · single-player + co-op</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section>
+      <h2>You are Yansooni.</h2>
+      <p class="lead">A tabby cat with a scarf and the run of the district. The demo drops you into Tabarbour — real terrain, streets, street names, building footprints, shop names and trees, built from public map data. There are cars to dodge, roofs to reach, people and cats to meet, weather that follows the real sky, and up to eight cats in co-op.</p>
+      <p class="small">This page and the <a href="https://github.com/Yousofalali/yansooni-demo">yansooni-demo</a> repository host build artifacts only — no game source is published here.</p>
+    </section>
+
+    <section>
+      <h2>Download &amp; run</h2>
+      <div class="cols">
+        <div class="card">
+          <h3>Get it running</h3>
+          <ol class="steps">
+            <li>Download <a href="https://github.com/Yousofalali/yansooni-demo/releases/download/v0.1.0-demo/Yansooni-Windows-x64-demo.zip"><strong>Yansooni-Windows-x64-demo.zip</strong></a> (256.7 MB).</li>
+            <li>Extract the whole zip into one folder. Keep all five files together — especially <code>Yansooni.pck</code> next to <code>Yansooni.exe</code>.</li>
+            <li>Double-click <code>Yansooni.exe</code>. The first load takes about <strong>30–45 seconds</strong> while the city assembles; Windows may say “Not responding” during that time. Let it finish.</li>
+            <li>Click the window to capture the mouse. Press <kbd>H</kbd> for controls and <kbd>Esc</kbd> for pause / release mouse.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>What you need</h3>
+          <ul>
+            <li><strong>Windows 10 or 11, 64-bit.</strong> No installer; it's a portable folder.</li>
+            <li><strong>A Vulkan-capable GPU.</strong> The demo uses Godot's Forward+ renderer.</li>
+            <li><strong>Memory:</strong> about 4.5 GB of working set was observed during play; 8 GB+ system RAM recommended. Extracted size is about 503 MB.</li>
+            <li><strong>Internet (optional):</strong> live weather and air quality come from Open-Meteo; offline the game keeps its default sky.</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:18px" class="note"><strong>Build:</strong> v0.1.0-demo · built 2026-12-24 from commit <code>9d21911</code> plus uncommitted work · Godot 4.7.2.stable · Windows x86_64 release. A browser/Web build was not available for this drop; Windows is the playable demo today.</p>
+    </section>
+
+    <section>
+      <h2>Controls</h2>
+      <div class="card">
+        <table>
+          <thead><tr><th>Action</th><th>Keyboard / mouse</th><th>Gamepad</th></tr></thead>
+          <tbody>
+            <tr><td>Move</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows</td><td>Left stick</td></tr>
+            <tr><td>Camera</td><td>Mouse (click to capture), wheel zoom</td><td>Right stick</td></tr>
+            <tr><td>Jump</td><td><kbd>Space</kbd></td><td>A / Cross</td></tr>
+            <tr><td>Sprint</td><td><kbd>Shift</kbd></td><td>RB / R1</td></tr>
+            <tr><td>Walk</td><td><kbd>Alt</kbd></td><td>—</td></tr>
+            <tr><td>Crouch</td><td><kbd>Ctrl</kbd> or <kbd>C</kbd></td><td>B / Circle</td></tr>
+            <tr><td>Grab / climb</td><td><kbd>X</kbd></td><td>LB / L1</td></tr>
+            <tr><td>Aim</td><td>Right mouse button</td><td>LT / L2</td></tr>
+            <tr><td>Meow</td><td><kbd>F</kbd></td><td>X / Square</td></tr>
+            <tr><td>Social wheel</td><td><kbd>E</kbd></td><td>—</td></tr>
+            <tr><td>Help · Pause</td><td><kbd>H</kbd> · <kbd>Esc</kbd></td><td>Start</td></tr>
+            <tr><td>Photo · Journal</td><td><kbd>P</kbd> · <kbd>J</kbd></td><td>—</td></tr>
+            <tr><td>Quests / rewards</td><td><kbd>Y</kbd> · <kbd>Tab</kbd></td><td>—</td></tr>
+            <tr><td>Time · Camera mode</td><td><kbd>T</kbd> · <kbd>V</kbd></td><td>Y / Triangle · Back</td></tr>
+            <tr><td>Online panel · ping</td><td><kbd>N</kbd> · <kbd>G</kbd></td><td>Back · d-pad up</td></tr>
+          </tbody>
+        </table>
+        <p class="small" style="margin:12px 0 0">The full control list, including emote keys and launch flags, is in <code>README.txt</code> inside the zip.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Good to know</h2>
+      <div class="cols">
+        <div class="card">
+          <h3>Co-op</h3>
+          <p style="margin-bottom:0">Up to 8 cats over UDP port <code>24565</code> (ENet). The first time you host, Windows may ask whether Yansooni.exe can accept connections — allow it on private networks. Playing across the internet needs that port forwarded on the host's router, or a virtual LAN such as Tailscale or ZeroTier.</p>
+        </div>
+        <div class="card">
+          <h3>Tested &amp; verified</h3>
+          <ul style="margin-bottom:0">
+            <li>Launched <code>Yansooni.exe</code> locally on Windows: window appeared, the game finished loading and stayed responsive for a 50-second run, with traffic, landmarks and creature systems logging normally.</li>
+            <li>Ran on an NVIDIA GeForce RTX 5060 Ti with Vulkan / Forward+.</li>
+            <li>The release zip was downloaded unauthenticated and its SHA-256 matched.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Integrity</h2>
+      <p>Verify the download before playing. The release also ships <a href="https://github.com/Yousofalali/yansooni-demo/releases/download/v0.1.0-demo/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
+      <p style="margin-bottom:6px"><strong>Yansooni-Windows-x64-demo.zip</strong> · 269,176,812 bytes</p>
+      <code class="hash">da3fba3db5f053c709cf0e8efcddfb10ec3d243e85f7329cefa807c5fd28980f</code>
+      <p class="small" style="margin-top:10px">In PowerShell: <code>Get-FileHash .\Yansooni-Windows-x64-demo.zip -Algorithm SHA256</code></p>
+    </section>
+
+    <section>
+      <h2>Credits &amp; licences</h2>
+      <p>The demo is built on public map data (OpenStreetMap, Overture, and others) and third-party assets. Their notices are bundled in <code>LICENSES.txt</code> inside the zip — please keep it with the build. <code>README.txt</code> lists the build provenance and controls.</p>
+      <div class="links">
+        <a href="https://github.com/Yousofalali/yansooni-demo">GitHub repository</a>
+        <a href="https://github.com/Yousofalali/yansooni-demo/releases/tag/v0.1.0-demo">Release v0.1.0-demo</a>
+        <a href="https://github.com/Yousofalali/yansooni-demo/issues">Report an issue</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Yansooni — Tabarbour, Amman · playable Windows demo · build v0.1.0-demo · <a href="https://github.com/Yousofalali/yansooni-demo">github.com/Yousofalali/yansooni-demo</a>
+  </div>
+</footer>
+
+</body>
+</html>
