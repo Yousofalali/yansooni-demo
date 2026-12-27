@@ -1,0 +1,38 @@
+# Yansooni — playable demo
+
+> Yansooni is a street-cat game set in the real Tabarbour district of Amman, Jordan. You are a street cat; the demo is a free Windows x64 build. This repository hosts the playable demo build only — no game source is published here.
+
+## Pages
+
+- [Landing page](https://yousofalali.github.io/yansooni-demo/): what the demo is, how to run it, requirements, integrity and credits.
+- [Release v0.1.0-demo](https://github.com/Yousofalali/yansooni-demo/releases/tag/v0.1.0-demo): release notes and the two assets.
+- [Repository](https://github.com/Yousofalali/yansooni-demo) · [Issues](https://github.com/Yousofalali/yansooni-demo/issues)
+
+## Download
+
+- **Yansooni-Windows-x64-demo.zip** — 256.7 MB (269,176,812 bytes), free: <https://github.com/Yousofalali/yansooni-demo/releases/download/v0.1.0-demo/Yansooni-Windows-x64-demo.zip>
+- **SHA256SUMS.txt** — <https://github.com/Yousofalali/yansooni-demo/releases/download/v0.1.0-demo/SHA256SUMS.txt>
+- SHA-256 of the zip: `da3fba3db5f053c709cf0e8efcddfb10ec3d243e85f7329cefa807c5fd28980f`
+
+## Requirements and contents
+
+- 64-bit Windows 10 or 11 and a Vulkan-capable GPU (Forward+ renderer). 8 GB+ system RAM recommended; about 4.5 GB working set observed during play.
+- Extracted size ≈ 503 MB. Keep `Yansooni.exe`, `Yansooni.pck`, `libyansooni_capture.windows.x86_64.dll`, `README.txt` and `LICENSES.txt` together.
+- First load takes 30–45 seconds while the city assembles; Windows may report "Not responding".
+- Controls: click the window to capture the mouse; `H` shows controls; `Esc` pauses / releases the mouse.
+- Co-op: up to 8 cats over UDP port 24565 (ENet). Weather / air quality uses Open-Meteo; offline the game keeps its default sky.
+- Built 2026-12-24 with Godot 4.7.2.stable, Windows x86_64 release, from commit `9d21911` plus uncommitted work. Version **v0.1.0-demo**. A Web build was not available for this drop.
+
+## What was tested
+
+- `Yansooni.exe` launched locally on Windows: the window appeared, the game loaded and stayed responsive through a 50-second run; traffic, landmarks and creature systems logged normally. Test machine: NVIDIA GeForce RTX 5060 Ti, Vulkan / Forward+.
+- The release asset was downloaded unauthenticated and its SHA-256 matched upstream.
+
+This is a demo build; expect rough edges. Report issues at <https://github.com/Yousofalali/yansooni-demo/issues>.
+
+## Related SteadyWrk surfaces
+
+- [SteadyWrk](https://steadywrk.app/) — field visits, shop-page repairs and consented Jordanian Arabic speech.
+- [SteadyWrk Network Registry](https://yousofalali.github.io/network-registry/) — every public product, release and repository in one index.
+- [SteadyWrk Fusion overview](https://yousofalali.github.io/steadywrk-fusion/) — the estate on one page.
+- [Jordan at Night](https://yousofalali.github.io/jordan-at-night/) and [Jordan AI Noise](https://yousofalali.github.io/jordan-ai-noise/) — sibling Jordan showcases.

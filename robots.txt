@@ -1,0 +1,5 @@
+# Yansooni — playable demo
+User-agent: *
+Allow: /
+
+Sitemap: https://yousofalali.github.io/yansooni-demo/sitemap.xml
