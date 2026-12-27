@@ -2,7 +2,7 @@
 
 You are Yansooni, a street cat in the Tabarbour district of Amman, Jordan. This repository hosts the **playable demo build only** — no game source.
 
-**▶ Landing page: https://yousofalali.github.io/yansooni-demo/**  
+**▶ Landing page:** https://yousofalali.github.io/yansooni-demo/  
 **⬇ Download: [Yansooni-Windows-x64-demo.zip](https://github.com/Yousofalali/yansooni-demo/releases/download/v0.1.0-demo/Yansooni-Windows-x64-demo.zip)** (256.7 MB / 269,176,812 bytes)  
 **Release: [v0.1.0-demo](https://github.com/Yousofalali/yansooni-demo/releases/tag/v0.1.0-demo)**
 
